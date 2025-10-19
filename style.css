@@ -1,0 +1,128 @@
+.backColor {
+    background-color: #e3dcf7 !important;
+}
+
+.active {
+    font-size: 30px !important;
+    margin-right: 25px !important;
+    color: #5A3E9D !important;
+}
+
+.btn {
+    border: 2px solid #5A3E9D !important;
+    color: #5A3E9D !important;
+    margin-right: 25px !important;
+    font-size: 30px !important;
+}
+
+.btn:hover {
+    background-color: #5A3E9D !important;
+    color: #e3dcf7 !important;
+}
+
+.d-block {
+    height: 500px;
+}
+
+.carousel-caption {
+    color: #333 !important;
+}
+
+.about {
+    background-image: url(https://elements-resized.envatousercontent.com/elements-video-cover-images/files/43a8ecba-d127-4806-a26c-77ee98f28f92/inline_image_preview.jpg?w=1200&h=630&cf_fit=crop&q=85&format=jpeg&s=649a83df3ae895cac769f6f0163deec0086fa8dd77416033b163ee4f801e8334);
+    background-size: cover;
+    color: #5A3E9D;
+}
+
+.service {
+    background-color: #e3dcf7;
+    color: #5A3E9D;
+}
+
+.btn2 {
+    border: 2px solid #5A3E9D;
+    background-color: #e3dcf7;
+    color: #5A3E9D;
+}
+
+.btn2:hover {
+    background-color: #5A3E9D;
+    color: #e3dcf7;
+}
+
+.imgW {
+    width: 100%;
+    height: 250px;
+}
+
+.textC {
+    color: #5A3E9D;
+}
+
+.textC:hover {
+    color: #e3dcf7;
+}
+
+.image {
+    width: 100%;
+    height: 80%;
+}
+
+.reviews {
+    background-image: url(https://img.freepik.com/free-vector/bokeh-theme-background_23-2148467531.jpg?semt=ais_hybrid&w=740&q=80);
+    color: #e3dcf7;
+    background-size: cover;
+}
+
+.card2 {
+    background-color: #e3dcf7 !important;
+    color: #5A3E9D !important;
+}
+/* services section */
+.bImage{
+    background-image: url(https://img.goodfon.com/wallpaper/big/9/ec/linii-krugi-zvezdy-fioletovyy.webp);
+    background-size: cover;
+    background-attachment: fixed;
+}
+.main{
+    width: 80%;
+    height: 75%;
+     background-color: rgba(227, 220, 247,0.7) ;
+    color: #5A3E9D ;
+}
+.imgS{
+    width: 100%;
+    height: 60%;
+}
+
+/* gallery section */
+.nav-tabs .nav-link {
+  color: #5A3E9D;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px 8px 0 0;
+}
+
+.nav-tabs .nav-link.active {
+  background-color:  #e3dcf7 !important;
+  color:#5A3E9D;
+  border: none;
+}
+
+.tab-content{
+     background-color:  #e3dcf7 !important;
+  color:#5A3E9D;
+}
+/* join-team section*/
+
+.bImage2{
+     background-image: url(https://img.freepik.com/free-vector/realistic-bokeh-background_23-2149010936.jpg?semt=ais_hybrid&w=740&q=80);
+    background-size: cover;
+    background-attachment: fixed;
+}
+/* contact page */
+.bImage3{
+     background-image: url(https://img.freepik.com/premium-vector/purple-background-with-stars-words-starburst_1290997-876.jpg?w=360);
+    background-size: cover;
+    background-attachment: fixed;
+}
