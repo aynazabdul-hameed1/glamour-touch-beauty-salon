@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Glamour Touch Beauty Salon | Services</title>
+  <title>Glamour Touch Beauty Salon | Contact us</title>
+<script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-database.js"></script>
 
   <link rel="shortcut icon" href="./images/ChatGPT Image Oct 17, 2025, 01_52_03 PM.png" type="image/x-icon">
   <link rel="stylesheet" href="style.css">
@@ -28,60 +30,53 @@
       <p class="fs-4 col">We’d love to hear from you! <br>Whether you’re ready to book your next transformation, ask
         about our bridal packages, or join our talented team — our doors are always open to you.</p>
 
-      <form class="row g-3">
-        <div class="col-6">
-          <input type="text" class="form-control" placeholder="First name" aria-label="First name">
-        </div>
-        <div class="col-6">
-          <input type="text" class="form-control" placeholder="Last name" aria-label="Last name">
-        </div>
-        <div class="col-md-6">
-          <input type="email" placeholder="Email" class="form-control" id="inputEmail4">
-        </div>
-        <div class="col-md-6">
-          <input type="Number" placeholder="Phone Number*" class="form-control" id="inputPassword4">
-        </div>
-        <div class="col-12">
-          <select id="inputState" class="form-select">
-            <option selected disabled>Services You'd Like To Book</option>
-            <option>Hair Coloring & Treatments</option>
-            <option>Hair Cutting & Styling</option>
-            <option>Facials & Skin Treatments</option>
-            <option>Waxing & Threading</option>
-            <option>Body Care & Spa</option>
-            <option>Manicure & Pedicure</option>
-            <option>Makeup & Glam Services</option>
-            <option>Bridal & Event Packages</option>
-            <option>Other Services</option>
-          </select>
-        </div>
-        <div class="col-6">
-          <label for="AppointmentDate" class="form-label fw-bold">Preferred Appointment Date</label>
-          <input type="date" class="form-control" id="AppointmentDate">
-        </div>
-        <div class="col-md-6 row">
-          <label for="AppointmentTime" class="form-label fw-bold">Preferred Appointment Time</label>
-          <div class="col">
-            <input type="number" placeholder="HH" class="form-control" id="AppointmentTime">
-          </div>
-          <div class="col">
-            <input type="number" placeholder="MM" class="form-control" id="">
-          </div>
-          <div class="col">
-            <select id="" class="form-select">
-              <option selected>AM</option>
-              <option>PM</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-floating">
-          <textarea class="form-control" id="floatingTextarea"></textarea>
-          <label for="floatingTextarea">Other Important Details For Us to Know</label>
-        </div>
-        <div class="col-12 m-auto">
-          <button onclick="" class="btn2 rounded mt-3 p-2 fs-4" type="submit">Submit</button>
-        </div>
-      </form>
+      <form id="bookingForm" class="row g-3">
+    <div class="col-md-6">
+      <input type="text" class="form-control" placeholder="First name" id="bFirstName">
+    </div>
+    <div class="col-md-6">
+      <input type="text" class="form-control" placeholder="Last name" id="bLastName">
+    </div>
+    <div class="col-md-6">
+      <input type="email" placeholder="Email" class="form-control" id="bEmail">
+    </div>
+    <div class="col-md-6">
+      <input type="number" placeholder="Phone Number*" class="form-control" id="bPhone">
+    </div>
+    <div class="col-12">
+      <select id="bService" class="form-select">
+        <option selected disabled>Services You'd Like To Book</option>
+        <option>Hair Coloring & Treatments</option>
+        <option>Hair Cutting & Styling</option>
+        <option>Facials & Skin Treatments</option>
+        <option>Waxing & Threading</option>
+        <option>Body Care & Spa</option>
+        <option>Manicure & Pedicure</option>
+        <option>Makeup & Glam Services</option>
+        <option>Bridal & Event Packages</option>
+        <option>Other Services</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label fw-bold">Preferred Appointment Date</label>
+      <input type="date" class="form-control" id="bDate">
+    </div>
+    <div class="col-md-6 row">
+      <label class="form-label fw-bold">Preferred Appointment Time</label>
+      <div class="col"><input type="number" placeholder="HH" class="form-control" id="bHour"></div>
+      <div class="col"><input type="number" placeholder="MM" class="form-control" id="bMinute"></div>
+      <div class="col">
+        <select id="bAmPm" class="form-select"><option>AM</option><option>PM</option></select>
+      </div>
+    </div>
+    <div class="form-floating">
+      <textarea class="form-control" id="bNotes"></textarea>
+      <label>Other Important Details For Us to Know</label>
+    </div>
+    <div class="col-12 m-auto text-center">
+      <button onclick="saveData()" class="btn2 rounded mt-3 p-2 fs-4" type="button">Submit</button>
+    </div>
+  </form>
       <!-- Contact Details -->
       <h1 class="display-4 m-3">Contact Details</h1>
 
@@ -89,24 +84,31 @@
       <p class="fs-4"><strong>WhatsApp:</strong> <a class="textC text-decoration-none" href="https://wa.me/923000000002" target="_blank" rel="noopener">+92
           300 000 0002 (Chat)</a></p>
       <p class="fs-4"><strong>Email:</strong> <a
-         class="textC text-decoration-none" href="mailto:info@royalbeautysalon.example.com">info@royalbeautysalon.example.com</a></p>
+         class="textC text-decoration-none" href="mailto:info@GlamourTouchbeautysalon.example.com">GlamourTouchbeautysalon<i class="fa-solid fa-envelope"></i></a></p>
       <p class="fs-4"><strong>Address:</strong> Glamour Touch Beauty Salon, 12 Royal Avenue, Gulberg III, Lahore,
         Pakistan</p>
       <p class="fs-4 mb-5"><strong>Salon Hours:</strong>Monday – Saturday: 10 AM – 8 PM | Sunday: Closed</p>
-      <iframe
-        src="https://www.google.com/maps?q=Glamour%20Touch%20Beauty%20Salon%2C%2012%20Royal%20Avenue%2C%20Gulberg%20III%2C%20Lahore%2C%20Pakistan&output=embed"
-        width="100%" height="350" style="border:0; border-radius: 12px;" allowfullscreen="" loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade">
-      </iframe>
     </div>
   </div>
   <!-- footer start -->
   <section id="footer"></section>
   <!-- footer end -->
 
+<!-- Loading Spinner -->
+<div id="loadingOverlay"
+     class="position-fixed top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center">
+  <div class="text-center">
+    <div class="spinner-border" role="status" style="width: 4rem; height: 4rem; color: #5A3E9D;"></div>
+    <div class="mt-3 fw-bold" style="color: #5A3E9D;">Uploading... Please wait</div>
+  </div>
+</div>
+
+
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
     crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="app.js"></script>
 </body>
 
