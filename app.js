@@ -34,29 +34,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // ==================== FIREBASE START ====================
 var firebaseConfig = {
-  apiKey: "AIzaSyBHAePKqgu3FDISJcO89LhmGwoG_7yktRU",
-  authDomain: "glamour-touch-beauty-salon.firebaseapp.com",
-  databaseURL: "https://glamour-touch-beauty-salon-default-rtdb.firebaseio.com",
-  projectId: "glamour-touch-beauty-salon",
-  storageBucket: "glamour-touch-beauty-salon.appspot.com",
-  messagingSenderId: "824808005319",
-  appId: "1:82480825e7210dbf7628e2"
+  apiKey: "AIzaSyAel9RQGCUb9Ogjd-Q2cnqIqYY7wcREt0w",
+  authDomain: "glamour-touch-beauty-sal-a166f.firebaseapp.com",
+  databaseURL: "https://glamour-touch-beauty-sal-a166f-default-rtdb.firebaseio.com",
+  projectId: "glamour-touch-beauty-sal-a166f",
+  storageBucket: "glamour-touch-beauty-sal-a166f.appspot.com",
+  messagingSenderId: "144564319039",
+  appId: "1:144564319039:web:203b6d625199cef8fd998a"
 };
 
+// Initialize Firebase
 var app = firebase.initializeApp(firebaseConfig);
 var database = firebase.database();
-var storage = firebase.storage(); // ✅ REQUIRED — You forgot this line
 // ==========================================================
 
 // =============== CONTACT FORM ===================
-function saveContactsaveData() {
+function saveData() {
   showLoader("Sending your message...");
 
   var contact = {
-    name: document.getElementById("name").value,
-    email: document.getElementById("email").value,
-    subject: document.getElementById("subject").value,
-    message: document.getElementById("message").value
+    firstName: document.getElementById("bFirstName").value,
+  lastName: document.getElementById("bLastName").value,
+  email: document.getElementById("bEmail").value,
+  phone: document.getElementById("bPhone").value,
+  service: document.getElementById("bService").value,
+  date: document.getElementById("bDate").value,
+ time: `${document.getElementById("bHour").value}:${document.getElementById("bMinute").value} ${document.getElementById("bAmPm").value}`,
+  notes: document.getElementById("bNotes").value
   };
 
   database.ref("contacts").push(contact)
@@ -68,7 +72,7 @@ function saveContactsaveData() {
         icon: "success",
         confirmButtonColor: "#5A3E9D"
       });
-      document.getElementById("contactForm").reset();
+      document.getElementById("bookingForm").reset();
     })
     .catch(err => {
       hideLoader();
@@ -83,39 +87,38 @@ function saveContactsaveData() {
 
 // =============== TEAM FORM ===================
 function saveCustomer() {
-  showLoader("Uploading your application...");
+  showLoader("Submitting your application...");
 
-  var file = document.getElementById("cFile").files[0];
-  if (!file) {
+  // Validation
+  if (!document.getElementById("cFirstName").value.trim() ||
+      !document.getElementById("cEmail").value.trim() ||
+      !document.getElementById("cPhone").value.trim() ||
+      document.getElementById("cProvince").value === "Province") {
+
     hideLoader();
     Swal.fire({
-      title: "No file selected",
-      text: "Please upload your resume or file.",
+      title: "Missing Information",
+      text: "Please fill out all required fields before submitting.",
       icon: "warning",
       confirmButtonColor: "#5A3E9D"
     });
     return;
   }
 
-  var storageRef = storage.ref("uploads/" + Date.now() + "_" + file.name);
+  var customer = {
+    firstName: document.getElementById("cFirstName").value,
+    lastName: document.getElementById("cLastName").value,
+    email: document.getElementById("cEmail").value,
+    phone: document.getElementById("cPhone").value,
+    address: document.getElementById("cAddress").value,
+    city: document.getElementById("cCity").value,
+    province: document.getElementById("cProvince").value,
+    postal: document.getElementById("cPostal").value,
+    notes: document.getElementById("cNotes").value,
+    fileURL: "No File Uploaded" // Just so you know there was no file
+  };
 
-  storageRef.put(file)
-    .then(snapshot => snapshot.ref.getDownloadURL())
-    .then(url => {
-      var customer = {
-        firstName: document.getElementById("cFirstName").value,
-        lastName: document.getElementById("cLastName").value,
-        email: document.getElementById("cEmail").value,
-        phone: document.getElementById("cPhone").value,
-        address: document.getElementById("cAddress").value,
-        city: document.getElementById("cCity").value,
-        province: document.getElementById("cProvince").value,
-        postal: document.getElementById("cPostal").value,
-        notes: document.getElementById("cNotes").value,
-        fileURL: url
-      };
-      return database.ref("customers").push(customer);
-    })
+  database.ref("customers").push(customer)
     .then(() => {
       hideLoader();
       Swal.fire({
@@ -170,4 +173,3 @@ function hideLoader() {
     setTimeout(() => overlay.style.display = "none", 400);
   }
 }
-
